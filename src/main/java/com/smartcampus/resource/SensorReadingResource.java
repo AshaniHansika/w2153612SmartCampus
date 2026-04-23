@@ -16,15 +16,19 @@ import com.smartcampus.model.Sensor;
 import com.smartcampus.model.SensorReading;
 import com.smartcampus.repository.DataStore;
 
+import javax.ws.rs.PathParam;
+
 // Note: No @Path at the class level because this is a sub-resource returned by SensorResource
 public class SensorReadingResource {
 
+    @PathParam("sensorId")
     private String sensorId;
+    
     private Map<String, Sensor> sensors = DataStore.getInstance().getSensors();
     private Map<String, List<SensorReading>> allReadings = DataStore.getInstance().getReadings();
 
-    public SensorReadingResource(String sensorId) {
-        this.sensorId = sensorId;
+    public SensorReadingResource() {
+        // Jersey will instantiate this and inject the @PathParam
     }
 
     @GET

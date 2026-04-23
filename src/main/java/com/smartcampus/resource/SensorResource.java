@@ -29,14 +29,14 @@ public class SensorResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getSensors(@QueryParam("type") String type) {
         List<Sensor> sensorList = new ArrayList<>(sensors.values());
-        
+
         // Filter by type if the query parameter is provided
         if (type != null && !type.trim().isEmpty()) {
             sensorList = sensorList.stream()
                     .filter(s -> type.equalsIgnoreCase(s.getType()))
                     .collect(Collectors.toList());
         }
-        
+
         return Response.ok(sensorList).build();
     }
 
@@ -55,24 +55,25 @@ public class SensorResource {
                     .entity("{\"error\": \"Sensor with this ID already exists.\"}")
                     .build();
         }
-        
+
         // Validation: Verify that the linked room exists
         String roomId = sensor.getRoomId();
         if (roomId == null || roomId.trim().isEmpty() || !rooms.containsKey(roomId)) {
-            throw new com.smartcampus.exception.LinkedResourceNotFoundException("Room ID does not exist or was not provided.");
+            throw new com.smartcampus.exception.LinkedResourceNotFoundException(
+                    "Room ID does not exist or was not provided.");
         }
 
         // Link the sensor to the room
         Room room = rooms.get(roomId);
         room.addSensorId(sensor.getId());
-        
+
         sensors.put(sensor.getId(), sensor);
-        
+
         return Response.status(Response.Status.CREATED).entity(sensor).build();
     }
 
     @Path("/{sensorId}/readings")
-    public SensorReadingResource getSensorReadingResource(@PathParam("sensorId") String sensorId) {
-        return new SensorReadingResource(sensorId);
+    public Class<SensorReadingResource> getSensorReadingResource() {
+        return SensorReadingResource.class;
     }
 }
