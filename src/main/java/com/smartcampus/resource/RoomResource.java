@@ -73,12 +73,9 @@ public class RoomResource {
                     .build();
         }
 
-        // Basic logic to reject deletion if there are active sensors
-        // (This will be upgraded to a custom Exception Mapper in Day 5)
+        // Reject deletion if there are active sensors by throwing custom exception
         if (room.getSensorIds() != null && !room.getSensorIds().isEmpty()) {
-            return Response.status(Response.Status.CONFLICT)
-                    .entity("{\"error\": \"Cannot delete room. There are active sensors assigned to it.\"}")
-                    .build();
+            throw new com.smartcampus.exception.RoomNotEmptyException("Cannot delete room. There are active sensors assigned to it.");
         }
 
         rooms.remove(roomId);

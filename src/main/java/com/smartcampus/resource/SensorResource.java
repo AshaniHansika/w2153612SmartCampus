@@ -59,10 +59,7 @@ public class SensorResource {
         // Validation: Verify that the linked room exists
         String roomId = sensor.getRoomId();
         if (roomId == null || roomId.trim().isEmpty() || !rooms.containsKey(roomId)) {
-            // Day 5 will replace this with LinkedResourceNotFoundException (422 status)
-            return Response.status(422) 
-                    .entity("{\"error\": \"Room ID does not exist or was not provided.\"}")
-                    .build();
+            throw new com.smartcampus.exception.LinkedResourceNotFoundException("Room ID does not exist or was not provided.");
         }
 
         // Link the sensor to the room

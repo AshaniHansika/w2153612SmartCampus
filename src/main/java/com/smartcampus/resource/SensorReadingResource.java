@@ -53,11 +53,8 @@ public class SensorReadingResource {
         Sensor sensor = sensors.get(sensorId);
         
         // Validation: Sensor must not be in MAINTENANCE or OFFLINE
-        // Day 5 will map this to SensorUnavailableException (403 Forbidden)
         if ("MAINTENANCE".equalsIgnoreCase(sensor.getStatus()) || "OFFLINE".equalsIgnoreCase(sensor.getStatus())) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("{\"error\": \"Sensor is currently unavailable or in maintenance mode.\"}")
-                    .build();
+            throw new com.smartcampus.exception.SensorUnavailableException("Sensor is currently unavailable or in maintenance mode.");
         }
         
         // Ensure ID and timestamp exist

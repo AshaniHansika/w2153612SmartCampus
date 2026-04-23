@@ -20,6 +20,16 @@ public class SmartCampusApplication extends Application {
         classes.add(DiscoveryResource.class);
         classes.add(RoomResource.class);
         classes.add(SensorResource.class);
+        
+        // Register Exception Mappers
+        classes.add(com.smartcampus.exception.RoomNotEmptyExceptionMapper.class);
+        classes.add(com.smartcampus.exception.LinkedResourceNotFoundExceptionMapper.class);
+        classes.add(com.smartcampus.exception.SensorUnavailableExceptionMapper.class);
+        classes.add(com.smartcampus.exception.GlobalExceptionMapper.class);
+        
+        // Register Filters
+        classes.add(com.smartcampus.filter.ApiLoggingFilter.class);
+        
         return classes;
     }
 }
