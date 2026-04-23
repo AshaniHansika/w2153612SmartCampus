@@ -1,9 +1,11 @@
 package com.smartcampus.repository;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import com.smartcampus.model.Room;
 import com.smartcampus.model.Sensor;
+import com.smartcampus.model.SensorReading;
 
 /**
  * A simple in-memory data store using the Singleton pattern.
@@ -14,7 +16,7 @@ public class DataStore {
 
     private final Map<String, Room> rooms;
     private final Map<String, Sensor> sensors;
-    private final Map<String, Object> readings;
+    private final Map<String, List<SensorReading>> readings;
 
     private DataStore() {
         rooms = new HashMap<>();
@@ -31,5 +33,5 @@ public class DataStore {
 
     public Map<String, Room> getRooms() { return rooms; }
     public Map<String, Sensor> getSensors() { return sensors; }
-    public Map<String, Object> getReadings() { return readings; }
+    public Map<String, List<SensorReading>> getReadings() { return readings; }
 }
